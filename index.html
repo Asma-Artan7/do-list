@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Maamulka Hawlaha</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ================= DIB U DEJINTA & DOORASHADA ================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    :root {
+      --bg: #f4f6fb;
+      --sidebar: #1e1e2d;
+      --sidebar-text: #a0a0b8;
+      --card: #ffffff;
+      --text: #1e1e2d;
+      --text-muted: #7a7a92;
+      --border: #e8eaf0;
+      --primary: #6c5ce7;
+      --primary-light: #ece9ff;
+      --success: #00b894;
+      --warning: #fdcb6e;
+      --danger: #e74c3c;
+      --high: #e74c3c;
+      --medium: #f39c12;
+      --low: #00b894;
+      --shadow: 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #14141f;
+      --sidebar: #0f0f17;
+      --card: #1e1e2d;
+      --text: #f0f0f5;
+      --text-muted: #8a8aa0;
+      --border: #2a2a3d;
+      --primary-light: #2a2648;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+      display: flex;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar);
+      color: #fff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      transition: transform 0.3s;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      padding-left: 8px;
+    }
+
+    .logo i {
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .logo span b { color: #a29bfe; }
+
+    .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      color: var(--sidebar-text);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(108,92,231,0.4);
+    }
+
+    .nav-item i { width: 20px; text-align: center; }
+
+    .nav-item .badge {
+      margin-left: auto;
+      background: rgba(255,255,255,0.15);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .nav-item.active .badge { background: rgba(255,255,255,0.25); }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+      font-size: 0.75rem;
+      color: var(--sidebar-text);
+      text-align: center;
+    }
+
+    /* ================= QAYBTA UGU WEYN ================= */
+    .main {
+      flex: 1;
+      margin-left: 260px;
+      padding: 30px 40px;
+      min-height: 100vh;
+      transition: margin 0.3s;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title h1 { font-size: 1.7rem; font-weight: 800; }
+    .page-title p { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+    .topbar-actions { display: flex; gap: 12px; align-items: center; }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hamburger { display: none; }
+
+    /* ================= KAARADDA TIRA KOOBKA ================= */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover { transform: translateY(-3px); }
+
+    .stat-card .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .icon-box.purple { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+    .icon-box.green { background: linear-gradient(135deg, #00b894, #55efc4); }
+    .icon-box.orange { background: linear-gradient(135deg, #e67e22, #f39c12); }
+    .icon-box.blue { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+
+    .stat-card h3 { font-size: 1.8rem; font-weight: 800; }
+    .stat-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ================= KONTAROOLKA ================= */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .search-box { flex: 1; min-width: 220px; position: relative; }
+
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .filter-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ================= FURINTA HAWSHA CUSUB ================= */
+    .add-task-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+
+    .add-task-box.show { display: block; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .add-task-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      font-family: inherit;
+      transition: border 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--primary); }
+
+    .btn-add {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108,92,231,0.4); }
+
+    /* ================= LIISKA HAWLAHA ================= */
+    .task-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .task-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.2s;
+      border-left: 4px solid transparent;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-item:hover { box-shadow: var(--shadow-lg); transform: translateX(4px); }
+
+    .task-item.priority-high { border-left-color: var(--high); }
+    .task-item.priority-medium { border-left-color: var(--medium); }
+    .task-item.priority-low { border-left-color: var(--low); }
+
+    .task-item.completed { opacity: 0.6; }
+    .task-item.completed .task-title { text-decoration: line-through; color: var(--text-muted); }
+
+    .task-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .task-checkbox:hover { border-color: var(--primary); }
+
+    .task-item.completed .task-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .task-content { flex: 1; min-width: 0; }
+
+    .task-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      word-wrap: break-word;
+    }
+
+    .task-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .task-meta span { display: flex; align-items: center; gap: 4px; }
+
+    .priority-tag {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .priority-tag.high { background: rgba(231,76,60,0.12); color: var(--high); }
+    .priority-tag.medium { background: rgba(243,156,18,0.12); color: var(--medium); }
+    .priority-tag.low { background: rgba(0,184,148,0.12); color: var(--low); }
+
+    .category-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .task-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .task-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .task-btn.edit:hover { background: var(--warning); color: #fff; }
+    .task-btn.delete:hover { background: var(--danger); color: #fff; }
+
+    /* ================= XAALADDA MADHAN ================= */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .empty-state.show { display: block; }
+
+    .empty-state i {
+      font-size: 3.5rem;
+      color: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .empty-state h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--text); }
+    .empty-state p { font-size: 0.85rem; }
+
+    /* ================= MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal h2 { font-size: 1.2rem; margin-bottom: 20px; }
+    .modal .form-group { margin-bottom: 14px; }
+    .modal .form-group input,
+    .modal .form-group select { width: 100%; }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-cancel:hover { background: var(--bg); }
+
+    .btn-save {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    /* ================= OGEYSIIS ================= */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--text);
+      color: var(--card);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(400px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show { transform: translateX(0); opacity: 1; }
+    .toast i { color: var(--success); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .add-task-grid { grid-template-columns: 1fr 1fr; }
+      .add-task-grid .btn-add { grid-column: span 2; justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 20px; }
+      .hamburger { display: flex; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .page-title h1 { font-size: 1.3rem; }
+      .task-item { flex-wrap: wrap; }
+      .task-actions { width: 100%; justify-content: flex-end; }
+    }
+
+    @media (max-width: 480px) {
+      .stats { grid-template-columns: 1fr; }
+      .add-task-grid { grid-template-columns: 1fr; }
+      .add-task-grid .btn-add { grid-column: span 1; }
+      .topbar-actions { width: 100%; justify-content: flex-end; }
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 99;
+    }
+    .sidebar-overlay.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <i class="fas fa-bolt"></i>
+      <span>Task<b>Flow</b></span>
+    </div>
+
+    <ul class="nav-menu">
+      <li>
+        <button class="nav-item active" data-view="all">
+          <i class="fas fa-home"></i> Shaqada Guud
+          <span class="badge" id="badge-all">0</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-item" data-view="pending">
+          <i class="fas fa-clock"></i> Hawlaha Harsan
+          <span class="badge" id="badge-pending">0</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-item" data-view="completed">
+          <i class="fas fa-check-circle"></i> Hawlaha La Dhammeeyay
+          <span class="badge" id="badge-completed">0</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-item" data-view="high">
+          <i class="fas fa-fire"></i> Mudnaanta Sare
+          <span class="badge" id="badge-high">0</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      © 2026 TaskFlow<br>Waxaa lagu dhisay ❤️
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ================= QAYBTA UGU WEYN ================= -->
+  <main class="main">
+
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="icon-btn hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-title">
+          <h1 id="viewTitle">Shaqada Guud</h1>
+          <p id="viewSubtitle">Maamul hawlahaaga maalinlaha ah</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Habka Mugdiga">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="newTaskBtn" title="Ku dar Hawl" style="background:var(--primary);color:#fff;border-color:var(--primary);">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- TIRA KOOBKA -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="icon-box purple"><i class="fas fa-tasks"></i></div>
+        <h3 id="statTotal">0</h3>
+        <p>Hawlaha Guud</p>
+      </div>
+      <div class="stat-card">
+        <div class="icon-box green"><i class="fas fa-check-double"></i></div>
+        <h3 id="statCompleted">0</h3>
+        <p>La Dhammeeyay</p>
+      </div>
+      <div class="stat-card">
+        <div class="icon-box orange"><i class="fas fa-hourglass-half"></i></div>
+        <h3 id="statPending">0</h3>
+        <p>Harsan</p>
+      </div>
+      <div class="stat-card">
+        <div class="icon-box blue"><i class="fas fa-fire"></i></div>
+        <h3 id="statHigh">0</h3>
+        <p>Mudnaan Sare</p>
+      </div>
+    </div>
+
+    <!-- KONTAROOLKA -->
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Raadi hawl..." />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Dhammaan</button>
+        <button class="filter-btn" data-filter="pending">Harsan</button>
+        <button class="filter-btn" data-filter="completed">La Dhammeeyay</button>
+      </div>
+    </div>
+
+    <!-- FURINTA HAWSHA CUSUB -->
+    <div class="add-task-box" id="addTaskBox">
+      <div class="add-task-grid">
+        <div class="form-group">
+          <label>Cinwaanka Hawsha</label>
+          <input type="text" id="taskTitle" placeholder="Maxaad qabanaysaa?" />
+        </div>
+        <div class="form-group">
+          <label>Qaybta</label>
+          <select id="taskCategory">
+            <option value="Shaqo">💼 Shaqo</option>
+            <option value="Qof">🏠 Qof</option>
+            <option value="Waxbarasho">📚 Waxbarasho</option>
+            <option value="Caafimaad">💪 Caafimaad</option>
+            <option value="Iibsasho">🛒 Iibsasho</option>
+            <option value="Kale">📌 Kale</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mudnaanta</label>
+          <select id="taskPriority">
+            <option value="low">🟢 Hoose</option>
+            <option value="medium" selected>🟡 Dhexdhexaad</option>
+            <option value="high">🔴 Sare</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Taariikhda Kama Dambaysta</label>
+          <input type="date" id="taskDueDate" />
+        </div>
+        <button class="btn-add" id="addTaskBtn">
+          <i class="fas fa-plus"></i> Ku dar
+        </button>
+      </div>
+    </div>
+
+    <!-- LIISKA HAWLAHA -->
+    <div class="task-list" id="taskList"></div>
+
+    <!-- XAALADDA MADHAN -->
+    <div class="empty-state" id="emptyState">
+      <i class="fas fa-clipboard-list"></i>
+      <h3>Ma jiro hawl weli</h3>
+      <p>Ku dar hawl cusub si aad u bilowdo!</p>
+    </div>
+
+  </main>
+
+  <!-- ================= MODAL BEDDELKA ================= -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h2>✏️ Beddel Hawsha</h2>
+
+      <div class="form-group">
+        <label>Cinwaanka</label>
+        <input type="text" id="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>Qaybta</label>
+        <select id="editCategory">
+          <option value="Shaqo">💼 Shaqo</option>
+          <option value="Qof">🏠 Qof</option>
+          <option value="Waxbarasho">📚 Waxbarasho</option>
+          <option value="Caafimaad">💪 Caafimaad</option>
+          <option value="Iibsasho">🛒 Iibsasho</option>
+          <option value="Kale">📌 Kale</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mudnaanta</label>
+        <select id="editPriority">
+          <option value="low">🟢 Hoose</option>
+          <option value="medium">🟡 Dhexdhexaad</option>
+          <option value="high">🔴 Sare</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Taariikhda Kama Dambaysta</label>
+        <input type="date" id="editDueDate" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelEdit">Jooji</button>
+        <button class="btn-save" id="saveEdit">Kaydi Isbeddelka</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OGEYSIIS -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span></span></div>
+
+  <script>
+    /* ============================================================
+       TASKFLOW — MAAMULKA HAWLAHA
+       JavaScript oo habaysan — Soomaali
+    ============================================================ */
+
+    /* ==========================================================
+       1. XOGTA & KAYDINTA (State & Storage)
+    ========================================================== */
+    const STORAGE_KEY = 'taskflow-tasks';
+    const THEME_KEY = 'taskflow-theme';
+
+    // Xogta hawlaha — laga soo qaatay localStorage
+    let hawlaha = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    // Xaaladaha app-ka
+    const xaalad = {
+      shaandhayn: 'all',      // all | pending | completed
+      aragtida: 'all',        // all | pending | completed | high
+      raadin: '',
+      hawlLaBeddelay: null
+    };
+
+    // Kaydi xogta localStorage
+    function kaydi() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hawlaha));
+    }
+
+    /* ==========================================================
+       2. QALABKA FUDUD (Helpers)
+    ========================================================== */
+
+    // Ogeysiis (Toast) muuji
+    function muujiOgeysiis(fariin, icon = 'fa-check-circle') {
+      const toast = document.getElementById('toast');
+      toast.querySelector('i').className = `fas ${icon}`;
+      toast.querySelector('span').textContent = fariin;
+      toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Taariikh u qaabee
+    function qaabeeTaariikh(taariikh) {
+      if (!taariikh) return null;
+      const d = new Date(taariikh);
+      return d.toLocaleDateString('so-SO', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+    }
+
+    // Hubi haddii taariikhdu dhaaftay
+    function waaDhaaftay(taariikh) {
+      if (!taariikh) return false;
+      return new Date(taariikh) < new Date(new Date().toDateString());
+    }
+
+    // Ka ilaali HTML injection
+    function nadiifiHTML(qoraan) {
+      const div = document.createElement('div');
+      div.textContent = qoraan;
+      return div.innerHTML;
+    }
+
+    // Magacyada mudnaanta Soomaali
+    const magacaMudnaanta = {
+      high: 'Sare',
+      medium: 'Dhexdhexaad',
+      low: 'Hoose'
+    };
+
+    /* ==========================================================
+       3. SOO BANDHIG (Render)
+    ========================================================== */
+    function sooBandhig() {
+      // ---- 3.1 Shaandhee hawlaha ----
+      let natiijo = [...hawlaha];
+
+      // Aragtida sidebar
+      if (xaalad.aragtida === 'pending')   natiijo = natiijo.filter(h => !h.completed);
+      if (xaalad.aragtida === 'completed') natiijo = natiijo.filter(h => h.completed);
+      if (xaalad.aragtida === 'high')      natiijo = natiijo.filter(h => h.priority === 'high' && !h.completed);
+
+      // Shaandhaynta buttons
+      if (xaalad.shaandhayn === 'pending')   natiijo = natiijo.filter(h => !h.completed);
+      if (xaalad.shaandhayn === 'completed') natiijo = natiijo.filter(h => h.completed);
+
+      // Raadinta
+      if (xaalad.raadin) {
+        const q = xaalad.raadin.toLowerCase();
+        natiijo = natiijo.filter(h =>
+          h.title.toLowerCase().includes(q) ||
+          h.category.toLowerCase().includes(q)
+        );
+      }
+
+      // ---- 3.2 Kala saree ----
+      const kalaSaree = { high: 0, medium: 1, low: 2 };
+      natiijo.sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (kalaSaree[a.priority] !== kalaSaree[b.priority])
+          return kalaSaree[a.priority] - kalaSaree[b.priority];
+        return (a.dueDate || '9999') < (b.dueDate || '9999') ? -1 : 1;
+      });
+
+      // ---- 3.3 Soo bandhig liiska ----
+      const liiska = document.getElementById('taskList');
+      const madhan = document.getElementById('emptyState');
+
+      if (natiijo.length === 0) {
+        liiska.innerHTML = '';
+        madhan.classList.add('show');
+      } else {
+        madhan.classList.remove('show');
+        liiska.innerHTML = natiijo.map(hawl => sooBandhigHawl(hawl)).join('');
+      }
+
+      // ---- 3.4 Cusboonaysii tira koobka ----
+      cusboonaysiiTiraKoobka();
+    }
+
+    // HTML hal hawl
+    function sooBandhigHawl(hawl) {
+      const waaDhammaaday = hawl.completed;
+      const dhaaftay = waaDhaaftay(hawl.dueDate) && !waaDhammaaday;
+
+      return `
+        <div class="task-item priority-${hawl.priority} ${waaDhammaaday ? 'completed' : ''}" data-id="${hawl.id}">
+          <button class="task-checkbox" onclick="beddelXaalad(${hawl.id})" aria-label="Toggle">
+            ${waaDhammaaday ? '<i class="fas fa-check"></i>' : ''}
+          </button>
+          <div class="task-content">
+            <div class="task-title">${nadiifiHTML(hawl.title)}</div>
+            <div class="task-meta">
+              <span class="category-tag">${nadiifiHTML(hawl.category)}</span>
+              <span class="priority-tag ${hawl.priority}">${magacaMudnaanta[hawl.priority]}</span>
+              ${hawl.dueDate
+                ? `<span><i class="fas fa-calendar"></i> ${qaabeeTaariikh(hawl.dueDate)}${dhaaftay ? ' ⚠️' : ''}</span>`
+                : ''}
+            </div>
+          </div>
+          <div class="task-actions">
+            <button class="task-btn edit" onclick="furBeddelka(${hawl.id})" title="Beddel">
+              <i class="fas fa-pen"></i>
+            </button>
+            <button class="task-btn delete" onclick="tirtirHawl(${hawl.id})" title="Tirtir">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Cusboonaysii tira koobka & badges
+    function cusboonaysiiTiraKoobka() {
+      const guud = hawlaha.length;
+      const dhammaaday = hawlaha.filter(h => h.completed).length;
+      const harsan = guud - dhammaaday;
+      const sare = hawlaha.filter(h => h.priority === 'high' && !h.completed).length;
+
+      document.getElementById('statTotal').textContent = guud;
+      document.getElementById('statCompleted').textContent = dhammaaday;
+      document.getElementById('statPending').textContent = harsan;
+      document.getElementById('statHigh').textContent = sare;
+
+      document.getElementById('badge-all').textContent = guud;
+      document.getElementById('badge-pending').textContent = harsan;
+      document.getElementById('badge-completed').textContent = dhammaaday;
+      document.getElementById('badge-high').textContent = sare;
+    }
+
+    /* ==========================================================
+       4. HAWLGALLADA (CRUD)
+    ========================================================== */
+
+    // Ku dar hawl cusub
+    function kuDarHawl() {
+      const cinwaan = document.getElementById('taskTitle').value.trim();
+      if (!cinwaan) {
+        muujiOgeysiis('⚠️ Geli cinwaanka hawsha!', 'fa-exclamation-triangle');
+        return;
+      }
+
+      hawlaha.push({
+        id: Date.now(),
+        title: cinwaan,
+        category: document.getElementById('taskCategory').value,
+        priority: document.getElementById('taskPriority').value,
+        dueDate: document.getElementById('taskDueDate').value,
+        completed: false,
+        createdAt: new Date().toISOString()
+      });
+
+      kaydi();
+      sooBandhig();
+      muujiOgeysiis('✅ Hawl cusub lagu daray!');
+
+      // Nadiifi foomka
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskDueDate').value = '';
+      document.getElementById('addTaskBox').classList.remove('show');
+    }
+
+    // Beddel xaaladda (la dhammeeyay / harsan)
+    function beddelXaalad(id) {
+      const hawl = hawlaha.find(h => h.id === id);
+      if (!hawl) return;
+
+      hawl.completed = !hawl.completed;
+      kaydi();
+      sooBandhig();
+      muujiOgeysiis(
+        hawl.completed ? '🎉 Hawl la dhammeeyay!' : '↩️ Hawl la soo celiyay',
+        hawl.completed ? 'fa-check-circle' : 'fa-undo'
+      );
+    }
+
+    // Tirtir hawl
+    function tirtirHawl(id) {
+      if (!confirm('Ma hubtaa inaad tirtirto hawshan?')) return;
+      hawlaha = hawlaha.filter(h => h.id !== id);
+      kaydi();
+      sooBandhig();
+      muujiOgeysiis('🗑️ Hawl la tirtiray', 'fa-trash');
+    }
+
+    /* ==========================================================
+       5. BEDDELKA (Edit Modal)
+    ========================================================== */
+
+    // Fur modal-ka beddelka
+    function furBeddelka(id) {
+      const hawl = hawlaha.find(h => h.id === id);
+      if (!hawl) return;
+
+      xaalad.hawlLaBeddelay = id;
+      document.getElementById('editTitle').value = hawl.title;
+      document.getElementById('editCategory').value = hawl.category;
+      document.getElementById('editPriority').value = hawl.priority;
+      document.getElementById('editDueDate').value = hawl.dueDate || '';
+      document.getElementById('editModal').classList.add('show');
+    }
+
+    // Kaydi beddelka
+    function kaydiBeddelka() {
+      const hawl = hawlaha.find(h => h.id === xaalad.hawlLaBeddelay);
+      if (!hawl) return;
+
+      const cinwaan = document.getElementById('editTitle').value.trim();
+      if (!cinwaan) {
+        muujiOgeysiis('⚠️ Cinwaanku ma madhnaan karo!', 'fa-exclamation-triangle');
+        return;
+      }
+
+      hawl.title    = cinwaan;
+      hawl.category = document.getElementById('editCategory').value;
+      hawl.priority = document.getElementById('editPriority').value;
+      hawl.dueDate  = document.getElementById('editDueDate').value;
+
+      kaydi();
+      sooBandhig();
+      xirModalBeddelka();
+      muujiOgeysiis('✏️ Hawl la cusboonaysiiyay', 'fa-pen');
+    }
+
+    // Xir modal-ka
+    function xirModalBeddelka() {
+      document.getElementById('editModal').classList.remove('show');
+      xaalad.hawlLaBeddelay = null;
+    }
+
+    /* ==========================================================
+       6. DHACDOOYINKA (Event Listeners)
+    ========================================================== */
+    function dhigDhacdooyinka() {
+      // Ku dar hawl
+      document.getElementById('addTaskBtn').addEventListener('click', kuDarHawl);
+
+      // Enter key
+      document.getElementById('taskTitle').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') kuDarHawl();
+      });
+
+      // Muuji / qari foomka hawl cusub
+      document.getElementById('newTaskBtn').addEventListener('click', () => {
+        const box = document.getElementById('addTaskBox');
+        box.classList.toggle('show');
+        if (box.classList.contains('show')) {
+          document.getElementById('taskTitle').focus();
+        }
+      });
+
+      // Raadinta
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        xaalad.raadin = e.target.value;
+        sooBandhig();
+      });
+
+      // Shaandhaynta
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          xaalad.shaandhayn = btn.dataset.filter;
+          sooBandhig();
+        });
+      });
+
+      // Navigation sidebar
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          xaalad.aragtida = btn.dataset.view;
+
+          const cinwaannada = {
+            all:       ['Shaqada Guud', 'Maamul hawlahaaga maalinlaha ah'],
+            pending:   ['Hawlaha Harsan', 'Hawlaha aan weli la dhammeeyn'],
+            completed: ['Hawlaha La Dhammeeyay', 'Hawlaha la dhammeeyay'],
+            high:      ['Mudnaanta Sare', 'Hawlaha degdegga ah']
+          };
+
+          document.getElementById('viewTitle').textContent = cinwaannada[xaalad.aragtida][0];
+          document.getElementById('viewSubtitle').textContent = cinwaannada[xaalad.aragtida][1];
+
+          // Dib u celi shaandhaynta
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+          xaalad.shaandhayn = 'all';
+
+          sooBandhig();
+          xirSidebar();
+        });
+      });
+
+      // Modal beddelka
+      document.getElementById('saveEdit').addEventListener('click', kaydiBeddelka);
+      document.getElementById('cancelEdit').addEventListener('click', xirModalBeddelka);
+      document.getElementById('editModal').addEventListener('click', (e) => {
+        if (e.target.id === 'editModal') xirModalBeddelka();
+      });
+
+      // Hamburger
+      document.getElementById('hamburger').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebarOverlay').classList.add('show');
+      });
+
+      document.getElementById('sidebarOverlay').addEventListener('click', xirSidebar);
+    }
+
+    /* ==========================================================
+       7. SIDEBAR MOBILE
+    ========================================================== */
+    function xirSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+
+    /* ==========================================================
+       8. HABKA MUGDIGA (Dark Mode)
+    ========================================================== */
+    function codsoMuuqaalka(muuqaal) {
+      const mugdi = muuqaal === 'dark';
+      document.body.classList.toggle('dark', mugdi);
+      document.getElementById('themeToggle').querySelector('i').className =
+        mugdi ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem(THEME_KEY, muuqaal);
+    }
+
+    function bilowMuuqaalka() {
+      const kaydsan = localStorage.getItem(THEME_KEY) || 'light';
+      codsoMuuqaalka(kaydsan);
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const cusub = document.body.classList.contains('dark') ? 'light' : 'dark';
+        codsoMuuqaalka(cusub);
+        muujiOgeysiis(
+          cusub === 'dark' ? '🌙 Habka Mugdiga' : '☀️ Habka Iftiinka',
+          cusub === 'dark' ? 'fa-moon' : 'fa-sun'
+        );
+      });
+    }
+
+    /* ==========================================================
+       9. BILOWGA (Init)
+    ========================================================== */
+    function bilow() {
+      bilowMuuqaalka();
+      dhigDhacdooyinka();
+      sooBandhig();
+    }
+
+    // Marka DOM diyaar tahay — bilow
+    document.addEventListener('DOMContentLoaded', bilow);
+  </script>
+</body>
+</html>
