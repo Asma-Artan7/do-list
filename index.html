@@ -12,101 +12,46 @@
 </head>
 <body>
 
-  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar" id="sidebar">
     <div class="logo">
       <i class="fas fa-bolt"></i>
       <span>Task<b>Flow</b></span>
     </div>
-
     <ul class="nav-menu">
-      <li>
-        <button class="nav-item active" data-view="all">
-          <i class="fas fa-home"></i> Shaqada Guud
-          <span class="badge" id="badge-all">0</span>
-        </button>
-      </li>
-      <li>
-        <button class="nav-item" data-view="pending">
-          <i class="fas fa-clock"></i> Hawlaha Harsan
-          <span class="badge" id="badge-pending">0</span>
-        </button>
-      </li>
-      <li>
-        <button class="nav-item" data-view="completed">
-          <i class="fas fa-check-circle"></i> Hawlaha La Dhammeeyay
-          <span class="badge" id="badge-completed">0</span>
-        </button>
-      </li>
-      <li>
-        <button class="nav-item" data-view="high">
-          <i class="fas fa-fire"></i> Mudnaanta Sare
-          <span class="badge" id="badge-high">0</span>
-        </button>
-      </li>
+      <li><button class="nav-item active" data-view="all"><i class="fas fa-home"></i> Shaqada Guud <span class="badge" id="badge-all">0</span></button></li>
+      <li><button class="nav-item" data-view="pending"><i class="fas fa-clock"></i> Hawlaha Harsan <span class="badge" id="badge-pending">0</span></button></li>
+      <li><button class="nav-item" data-view="completed"><i class="fas fa-check-circle"></i> La Dhammeeyay <span class="badge" id="badge-completed">0</span></button></li>
+      <li><button class="nav-item" data-view="high"><i class="fas fa-fire"></i> Mudnaanta Sare <span class="badge" id="badge-high">0</span></button></li>
     </ul>
-
-    <div class="sidebar-footer">
-      © 2026 TaskFlow<br>Waxaa lagu dhisay ❤️
-    </div>
+    <div class="sidebar-footer">© 2026 TaskFlow<br>Waxaa lagu dhisay ❤️</div>
   </aside>
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <!-- ================= MAIN ================= -->
   <main class="main">
-
     <div class="topbar">
       <div style="display:flex; align-items:center; gap:12px;">
-        <button class="icon-btn hamburger" id="hamburger">
-          <i class="fas fa-bars"></i>
-        </button>
+        <button class="icon-btn hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
         <div class="page-title">
           <h1 id="viewTitle">Shaqada Guud</h1>
           <p id="viewSubtitle">Maamul hawlahaaga maalinlaha ah</p>
         </div>
       </div>
-
       <div class="topbar-actions">
-        <button class="icon-btn" id="themeToggle" title="Habka Mugdiga">
-          <i class="fas fa-moon"></i>
-        </button>
-        <button class="icon-btn" id="newTaskBtn" title="Ku dar Hawl" style="background:var(--primary);color:#fff;border-color:var(--primary);">
-          <i class="fas fa-plus"></i>
-        </button>
+        <button class="icon-btn" id="themeToggle" title="Habka Mugdiga"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" id="newTaskBtn" title="Ku dar Hawl" style="background:var(--primary);color:#fff;border-color:var(--primary);"><i class="fas fa-plus"></i></button>
       </div>
     </div>
 
-    <!-- STATS -->
     <div class="stats">
-      <div class="stat-card">
-        <div class="icon-box purple"><i class="fas fa-tasks"></i></div>
-        <h3 id="statTotal">0</h3>
-        <p>Hawlaha Guud</p>
-      </div>
-      <div class="stat-card">
-        <div class="icon-box green"><i class="fas fa-check-double"></i></div>
-        <h3 id="statCompleted">0</h3>
-        <p>La Dhammeeyay</p>
-      </div>
-      <div class="stat-card">
-        <div class="icon-box orange"><i class="fas fa-hourglass-half"></i></div>
-        <h3 id="statPending">0</h3>
-        <p>Harsan</p>
-      </div>
-      <div class="stat-card">
-        <div class="icon-box blue"><i class="fas fa-fire"></i></div>
-        <h3 id="statHigh">0</h3>
-        <p>Mudnaan Sare</p>
-      </div>
+      <div class="stat-card"><div class="icon-box purple"><i class="fas fa-tasks"></i></div><h3 id="statTotal">0</h3><p>Hawlaha Guud</p></div>
+      <div class="stat-card"><div class="icon-box green"><i class="fas fa-check-double"></i></div><h3 id="statCompleted">0</h3><p>La Dhammeeyay</p></div>
+      <div class="stat-card"><div class="icon-box orange"><i class="fas fa-hourglass-half"></i></div><h3 id="statPending">0</h3><p>Harsan</p></div>
+      <div class="stat-card"><div class="icon-box blue"><i class="fas fa-fire"></i></div><h3 id="statHigh">0</h3><p>Mudnaan Sare</p></div>
     </div>
 
-    <!-- CONTROLS -->
     <div class="controls">
-      <div class="search-box">
-        <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" placeholder="Raadi hawl..." />
-      </div>
+      <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Raadi hawl..." /></div>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">Dhammaan</button>
         <button class="filter-btn" data-filter="pending">Harsan</button>
@@ -114,13 +59,9 @@
       </div>
     </div>
 
-    <!-- ADD TASK -->
     <div class="add-task-box" id="addTaskBox">
       <div class="add-task-grid">
-        <div class="form-group">
-          <label>Cinwaanka Hawsha</label>
-          <input type="text" id="taskTitle" placeholder="Maxaad qabanaysaa?" />
-        </div>
+        <div class="form-group"><label>Cinwaanka Hawsha</label><input type="text" id="taskTitle" placeholder="Maxaad qabanaysaa?" /></div>
         <div class="form-group">
           <label>Qaybta</label>
           <select id="taskCategory">
@@ -140,69 +81,46 @@
             <option value="high">🔴 Sare</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Taariikhda Kama Dambaysta</label>
-          <input type="date" id="taskDueDate" />
-        </div>
-        <button class="btn-add" id="addTaskBtn">
-          <i class="fas fa-plus"></i> Ku dar
-        </button>
+        <div class="form-group"><label>Taariikhda</label><input type="date" id="taskDueDate" /></div>
+        <button class="btn-add" id="addTaskBtn"><i class="fas fa-plus"></i> Ku dar</button>
       </div>
     </div>
 
-    <!-- TASK LIST -->
     <div class="task-list" id="taskList"></div>
-
-    <!-- EMPTY STATE -->
+    
     <div class="empty-state" id="emptyState">
       <i class="fas fa-clipboard-list"></i>
       <h3>Ma jiro hawl weli</h3>
       <p>Ku dar hawl cusub si aad u bilowdo!</p>
     </div>
-
   </main>
 
-  <!-- EDIT MODAL -->
   <div class="modal-overlay" id="editModal">
     <div class="modal">
       <h2>✏️ Beddel Hawsha</h2>
-
-      <div class="form-group">
-        <label>Cinwaanka</label>
-        <input type="text" id="editTitle" />
-      </div>
+      <div class="form-group"><label>Cinwaanka</label><input type="text" id="editTitle" /></div>
       <div class="form-group">
         <label>Qaybta</label>
         <select id="editCategory">
-          <option value="Shaqo">💼 Shaqo</option>
-          <option value="Qof">🏠 Qof</option>
-          <option value="Waxbarasho">📚 Waxbarasho</option>
-          <option value="Caafimaad">💪 Caafimaad</option>
-          <option value="Iibsasho">🛒 Iibsasho</option>
-          <option value="Kale">📌 Kale</option>
+          <option value="Shaqo">💼 Shaqo</option><option value="Qof">🏠 Qof</option>
+          <option value="Waxbarasho">📚 Waxbarasho</option><option value="Caafimaad">💪 Caafimaad</option>
+          <option value="Iibsasho">🛒 Iibsasho</option><option value="Kale">📌 Kale</option>
         </select>
       </div>
       <div class="form-group">
         <label>Mudnaanta</label>
         <select id="editPriority">
-          <option value="low">🟢 Hoose</option>
-          <option value="medium">🟡 Dhexdhexaad</option>
-          <option value="high">🔴 Sare</option>
+          <option value="low">🟢 Hoose</option><option value="medium">🟡 Dhexdhexaad</option><option value="high">🔴 Sare</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Taariikhda Kama Dambaysta</label>
-        <input type="date" id="editDueDate" />
-      </div>
-
+      <div class="form-group"><label>Taariikhda</label><input type="date" id="editDueDate" /></div>
       <div class="modal-actions">
         <button class="btn-cancel" id="cancelEdit">Jooji</button>
-        <button class="btn-save" id="saveEdit">Kaydi Isbeddelka</button>
+        <button class="btn-save" id="saveEdit">Kaydi</button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST -->
   <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span></span></div>
 
   <script src="script.js"></script>
